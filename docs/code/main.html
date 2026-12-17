@@ -1,0 +1,107 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>main</title><style>body{font:15px/1.5 Georgia,serif;max-width:900px;margin:30px auto;padding:0 16px;color:#222}h1,h2,h3{font-family:Arial,sans-serif}code,pre{background:#f3f3f3;padding:2px 5px;font-family:Consolas,monospace}pre{padding:8px;white-space:pre-wrap}.sig{background:#eef2fb;border-left:4px solid #3b5bdb;padding:6px 10px;font-family:Consolas,monospace}a{color:#3b5bdb}</style><body><p><a href="index.html">← Содержание</a></p><h1>Модуль main</h1><pre>Главный модуль приложения Worder.
+
+Содержит класс главного окна WorderApp: экраны (дашборд, тренировка, личный словарь,
+все слова, админ-панель, «О программе»), навигацию на QStackedWidget, логику
+тренировки по упрощённому алгоритму SM-2, экспорт отчёта в CSV и резервное копирование БД.</pre><h2 id="AnimatedBackground">Класс AnimatedBackground</h2><pre>Статичный фон экрана дашборда (заливка цветом styles.COLOR_BG).</pre><h3>__init__</h3><div class="sig">__init__(self, parent=None)</div><pre>Создаёт виджет фона.
+
+Args:
+    parent: родительский виджет.</pre><h3>paintEvent</h3><div class="sig">paintEvent(self, event)</div><pre>Закрашивает всю область виджета цветом фона.
+
+Args:
+    event: событие перерисовки Qt.</pre><h2 id="WorderApp">Класс WorderApp</h2><pre>Главное окно приложения.
+
+Содержит QStackedWidget с экранами 0–4 (дашборд, тренировка, личный словарь,
+все слова, «О программе») и экраном администратора с индексом 5 (только для роли admin).
+
+Args:
+    user_id: идентификатор вошедшего пользователя.
+    username: логин пользователя.
+    role: роль пользователя («admin» или «user»).</pre><h3>__init__</h3><div class="sig">__init__(self, user_id, username, role)</div><pre>Инициализирует окно, подключает БД, создаёт экраны и фиксирует их индексы.</pre><h3>closeEvent</h3><div class="sig">closeEvent(self, event: QCloseEvent)</div><pre>Перехватывает закрытие окна: вместо выхода выполняет выход из учётной записи (logout).
+
+Args:
+    event: событие закрытия окна.</pre><h3>get_personal_words</h3><div class="sig">get_personal_words(self)</div><pre>Возвращает слова личного словаря текущего пользователя.
+
+Статус слова определяется оценкой: 4 – «Выучено», 5 – «Уже известно», иначе – «На повторении».
+
+Returns:
+    list[dict]: словари с ключами id, word, trans, ru, status; при ошибке – пустой список.</pre><h3>get_all_words</h3><div class="sig">get_all_words(self)</div><pre>Возвращает все слова общего справочника со статусом «В справочнике».
+
+Returns:
+    list[dict]: словари с ключами id, word, trans, ru, status; при ошибке – пустой список.</pre><h3>get_stats_data</h3><div class="sig">get_stats_data(self)</div><pre>Подсчитывает статистику обучения текущего пользователя.
+
+Returns:
+    dict: ключи total, repeating, learned, known; при ошибке – нулевые значения.</pre><h3>update_dashboard_stats</h3><div class="sig">update_dashboard_stats(self)</div><pre>Перерисовывает блок статистики на дашборде по актуальным данным БД.</pre><h3>create_dashboard</h3><div class="sig">create_dashboard(self)</div><pre>Создаёт экран дашборда (индекс 0): меню навигации и панель статистики.
+
+Returns:
+    QWidget: готовый экран.</pre><h3>create_training_screen</h3><div class="sig">create_training_screen(self)</div><pre>Создаёт экран тренировки (индекс 1): карточка слова и кнопки оценки.
+
+Returns:
+    QWidget: готовый экран.</pre><h3>create_dict_screen</h3><div class="sig">create_dict_screen(self, is_personal=True)</div><pre>Создаёт экран словаря с фильтром и таблицей слов.
+
+Args:
+    is_personal: True – личный словарь (индекс 2), False – общий справочник с поиском (индекс 3).
+
+Returns:
+    QWidget: готовый экран.</pre><h3>import_words_from_csv</h3><div class="sig">import_words_from_csv(self)</div><pre>Импортирует слова из CSV-файла в справочник (администратор).
+
+Формат строки: слово, перевод[, транскрипция]. Строки без букв в слове, без перевода
+или с ошибкой БД пропускаются; по итогам показывается сводка.</pre><h3>delete_selected_word</h3><div class="sig">delete_selected_word(self)</div><pre>Удаляет выбранные в таблице слова вместе с их повторениями после подтверждения (администратор).</pre><h3>open_add_word_dialog</h3><div class="sig">open_add_word_dialog(self)</div><pre>Открывает диалог добавления слова и сохраняет результат в справочник.
+
+Проверяет обязательность слова и перевода и наличие букв в слове (регулярное выражение).</pre><h3>create_admin_screen</h3><div class="sig">create_admin_screen(self)</div><pre>Создаёт админ-панель (индекс 5) с вкладками «Пользователи», «Добавить слово», «Статистика и Отчёты».
+
+Returns:
+    QWidget: готовый экран.</pre><h3>_create_admin_users_tab</h3><div class="sig">_create_admin_users_tab(self)</div><pre>Создаёт вкладку со списком пользователей (логин, роль, ID).
+
+Returns:
+    QWidget: вкладка.</pre><h3>_create_admin_add_word_tab</h3><div class="sig">_create_admin_add_word_tab(self)</div><pre>Создаёт вкладку с формой добавления слова в справочник.
+
+Returns:
+    QWidget: вкладка.</pre><h3>save_word_from_admin</h3><div class="sig">save_word_from_admin(self)</div><pre>Проверяет поля формы администратора и добавляет слово в таблицу words.</pre><h3>_create_admin_stats_tab</h3><div class="sig">_create_admin_stats_tab(self)</div><pre>Создаёт вкладку с кнопками экспорта отчёта в CSV и резервного копирования БД.
+
+Returns:
+    QWidget: вкладка.</pre><h3>export_report_csv</h3><div class="sig">export_report_csv(self)</div><pre>Формирует файл report_&lt;дата&gt;_&lt;время&gt;.csv в текущем каталоге.
+
+Столбцы: пользователь, слово, оценка, дата следующей проверки (поле next_review_date).</pre><h3>create_backup</h3><div class="sig">create_backup(self)</div><pre>Копирует файл БД в каталог backups под именем backup_&lt;дата&gt;_&lt;время&gt;.db.</pre><h3>create_about_screen</h3><div class="sig">create_about_screen(self)</div><pre>Создаёт экран «О программе» (индекс 4).
+
+Returns:
+    QWidget: готовый экран.</pre><h3>update_table</h3><div class="sig">update_table(self, table, word_list)</div><pre>Заполняет таблицу строками из списка слов (ячейки доступны только для чтения).
+
+Args:
+    table: заполняемый QTableWidget.
+    word_list: список словарей слов.</pre><h3>filter_table</h3><div class="sig">filter_table(self, table, combo, is_personal, search_text=&#x27;&#x27;)</div><pre>Загружает слова и применяет фильтр по статусу и поиск по подстроке.
+
+Args:
+    table: обновляемая таблица.
+    combo: выпадающий список фильтра.
+    is_personal: True – личный словарь, False – общий справочник.
+    search_text: строка поиска (по слову и переводу).</pre><h3>load_test_words</h3><div class="sig">load_test_words(self)</div><pre>Добавляет в справочник набор из 20 тестовых слов (INSERT OR IGNORE).</pre><h3>reset_progress</h3><div class="sig">reset_progress(self)</div><pre>Удаляет все записи reviews текущего пользователя после подтверждения и обновляет экраны.</pre><h3>start_training</h3><div class="sig">start_training(self)</div><pre>Формирует список слов для тренировки (слова без статусов «Выучено» и «Уже известно») и открывает экран тренировки.
+
+Если таких слов нет, предлагает сбросить прогресс.</pre><h3>update_card</h3><div class="sig">update_card(self)</div><pre>Показывает на карточке текущее слово и его транскрипцию, скрывая перевод.</pre><h3>animate_card</h3><div class="sig">animate_card(self)</div><pre>Запускает анимацию плавного появления карточки (QPropertyAnimation, 400 мс).</pre><h3>create_header</h3><div class="sig">create_header(self)</div><pre>Создаёт шапку экрана: логотип, кнопки «О программе» и «Выйти», имя и роль пользователя.
+
+Returns:
+    QFrame: шапка.</pre><h3>create_menu_button</h3><div class="sig">create_menu_button(self, text)</div><pre>Создаёт кнопку меню дашборда.
+
+Args:
+    text: подпись кнопки.
+
+Returns:
+    QPushButton: кнопка.</pre><h3>create_rating_button</h3><div class="sig">create_rating_button(self, text, color)</div><pre>Создаёт кнопку оценки ответа на экране тренировки.
+
+Args:
+    text: подпись кнопки.
+    color: цвет рамки и текста.
+
+Returns:
+    QPushButton: кнопка.</pre><h3>create_footer</h3><div class="sig">create_footer(self)</div><pre>Создаёт нижнюю панель с данными о разработчике.
+
+Returns:
+    QFrame: подвал.</pre><h3>switch_screen</h3><div class="sig">switch_screen(self, index)</div><pre>Переключает экран по индексу и обновляет его данные.
+
+Args:
+    index: индекс экрана в QStackedWidget (0–5).</pre><h3>animate_about</h3><div class="sig">animate_about(self)</div><pre>Запускает анимацию появления блока на экране «О программе» (500 мс).</pre><h3>handle_answer</h3><div class="sig">handle_answer(self, quality)</div><pre>Обрабатывает оценку ответа.
+
+Интервал: оценка &lt; 3 – 1 день, иначе – 3 дня. Результат записывается в reviews
+(UPDATE при существующей записи, иначе INSERT), затем показывается следующее слово.
+
+Args:
+    quality: оценка (1 – «Показать ещё», 4 – «Запомнил», 5 – «Уже знаю»).</pre><h3>logout</h3><div class="sig">logout(self)</div><pre>Скрывает главное окно и показывает окно входа.</pre></body></html>

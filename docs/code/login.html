@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>login</title><style>body{font:15px/1.5 Georgia,serif;max-width:900px;margin:30px auto;padding:0 16px;color:#222}h1,h2,h3{font-family:Arial,sans-serif}code,pre{background:#f3f3f3;padding:2px 5px;font-family:Consolas,monospace}pre{padding:8px;white-space:pre-wrap}.sig{background:#eef2fb;border-left:4px solid #3b5bdb;padding:6px 10px;font-family:Consolas,monospace}a{color:#3b5bdb}</style><body><p><a href="index.html">← Содержание</a></p><h1>Модуль login</h1><pre>Модуль авторизации Worder: окно входа LoginWindow и диалог регистрации RegisterDialog.
+
+Пароли хранятся в виде хеша bcrypt.</pre><h2 id="RegisterDialog">Класс RegisterDialog</h2><pre>Диалог регистрации нового пользователя (роль «user»).
+
+Args:
+    db_manager: объект DatabaseManager.
+    parent: родительский виджет.</pre><h3>__init__</h3><div class="sig">__init__(self, db_manager, parent=None)</div><pre>Создаёт поля логина, пароля и подтверждения пароля.</pre><h3>handle_register</h3><div class="sig">handle_register(self)</div><pre>Проверяет ввод (заполнение, длина логина ≥ 3, совпадение паролей, уникальность логина),
+хеширует пароль bcrypt и добавляет пользователя в таблицу users.</pre><h2 id="LoginWindow">Класс LoginWindow</h2><pre>Окно входа в систему.
+
+Args:
+    main_app_class: класс главного окна, создаваемого после успешного входа.</pre><h3>__init__</h3><div class="sig">__init__(self, main_app_class)</div><pre>Подключается к БД, создаёт тестовые учётные записи и строит форму входа.</pre><h3>open_register</h3><div class="sig">open_register(self)</div><pre>Открывает диалог регистрации.</pre><h3>_ensure_test_users</h3><div class="sig">_ensure_test_users(self)</div><pre>Создаёт или обновляет тестовые учётные записи admin/admin123 и user/user123 (хеш bcrypt).</pre><h3>handle_login</h3><div class="sig">handle_login(self)</div><pre>Проверяет логин и пароль (bcrypt.checkpw); при успехе открывает главное окно с ролью пользователя, иначе показывает сообщение об ошибке.</pre><h3>log_action</h3><div class="sig">log_action(self, action_type)</div><pre>Пытается записать событие авторизации в action_log; ошибки подавляются.
+
+Args:
+    action_type: тип события (LOGIN_SUCCESS, LOGIN_FAILED).</pre></body></html>

@@ -562,7 +562,8 @@ class WorderApp(QMainWindow):
                 QMessageBox.critical(self, "Ошибка БД", str(e))
 
     def open_add_word_dialog(self):
-        dialog = AddWordDialog(self)
+        dialog = git add .
+AddWordDialog(self)
         if dialog.exec() == QDialog.DialogCode.Accepted:
             data = dialog.get_data()
             if not data["word"] or not data["ru"]:

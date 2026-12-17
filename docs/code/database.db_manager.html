@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>database.db_manager</title><style>body{font:15px/1.5 Georgia,serif;max-width:900px;margin:30px auto;padding:0 16px;color:#222}h1,h2,h3{font-family:Arial,sans-serif}code,pre{background:#f3f3f3;padding:2px 5px;font-family:Consolas,monospace}pre{padding:8px;white-space:pre-wrap}.sig{background:#eef2fb;border-left:4px solid #3b5bdb;padding:6px 10px;font-family:Consolas,monospace}a{color:#3b5bdb}</style><body><p><a href="index.html">← Содержание</a></p><h1>Модуль database.db_manager</h1><pre>Модуль доступа к базе данных SQLite: создание таблиц, начальные данные и выполнение запросов.</pre><h2 id="DatabaseManager">Класс DatabaseManager</h2><pre>Класс доступа к базе данных SQLite.
+
+Args:
+    db_name: имя файла базы данных (по умолчанию worder.db).</pre><h3>__init__</h3><div class="sig">__init__(self, db_name=&#x27;worder.db&#x27;)</div><pre>Запоминает имя файла БД; соединение создаётся методом connect.</pre><h3>connect</h3><div class="sig">connect(self)</div><pre>Открывает соединение, включает row_factory=sqlite3.Row и поддержку внешних ключей.</pre><h3>disconnect</h3><div class="sig">disconnect(self)</div><pre>Закрывает соединение с БД, если оно открыто.</pre><h3>execute_query</h3><div class="sig">execute_query(self, query, params=())</div><pre>Выполняет изменяющий запрос и фиксирует транзакцию.
+
+Args:
+    query: SQL-запрос с параметрами «?».
+    params: кортеж параметров.
+
+Returns:
+    int: lastrowid вставленной записи.</pre><h3>fetch_all</h3><div class="sig">fetch_all(self, query, params=())</div><pre>Выполняет запрос на чтение.
+
+Args:
+    query: SQL-запрос.
+    params: кортеж параметров.
+
+Returns:
+    list[sqlite3.Row]: все строки результата.</pre><h3>fetch_one</h3><div class="sig">fetch_one(self, query, params=())</div><pre>Выполняет запрос на чтение одной строки.
+
+Args:
+    query: SQL-запрос.
+    params: кортеж параметров.
+
+Returns:
+    sqlite3.Row | None: первая строка результата или None.</pre><h3>hash_password</h3><div class="sig">hash_password(self, password)</div><pre>Возвращает SHA-256 хеш пароля (используется только при начальном заполнении; логин проверяет bcrypt).
+
+Args:
+    password: пароль в открытом виде.
+
+Returns:
+    str: шестнадцатеричная строка хеша.</pre><h3>init_db</h3><div class="sig">init_db(self)</div><pre>Создаёт таблицы users, collections, words, reviews, action_log (если их нет) и заполняет начальными данными.</pre><h3>seed_data</h3><div class="sig">seed_data(self)</div><pre>Добавляет тестовых пользователей, две коллекции и 25 слов (INSERT OR IGNORE).</pre><h3>log_action</h3><div class="sig">log_action(self, user_id, action)</div><pre>Записывает действие пользователя в таблицу action_log.
+
+Args:
+    user_id: идентификатор пользователя.
+    action: текст действия.</pre></body></html>
